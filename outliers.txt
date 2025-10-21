@@ -1,0 +1,31 @@
+Before I beginning choose points and analyzing the plots results I had to check the dataset and understand iris.txt first.
+Original Iris Dataset: I calculated norm for each sample, (norms - norms.mean) / norms.std to get z score to find the largest and smallest possible outliers of the dataset.
+    Smallest z-score sample: [4.5 2.3 1.3 0.3] -1.8229957056938086
+    Largest z-score sample: [7.7 3.8 6.7 2.2] 2.2771691627573762
+I then used these samples with min and max z scores are boundaries size to choose x1,x2,x3. 
+Since I also know what each PCA are sensitive to, I used this as metrics to engineer x1, x2, x3
+    PCA1 sensitive to magnitude/mean shift (add very large or small flower)
+    PCA2 sensitive to variance direction (exaggerate a feature)
+    PCA3 sentitive ratios/ direction of feature vec (knew rations between features)
+Selected Samples:
+    PCA1, x1 = [10.1, 5.8, 11.7, 5.2] 
+    PCA2, x2 = [7.7, 6.0, 6.7, 2.2]
+    PCA3, x3 = [4.0, 15.0, 0.2, 0.01]
+I then appended each of these Xi and created 3 new datasets to pass it to each of the PCA algoorithms.
+After I applied PCAs to the cooresponding datasets, I plotted them, and compared to the result before Xi samples were added.
+
+Results:
+PCA1 - I noticed that the new point I added is very far away from all the other points, not only that the plot stretches coordinate system to include the outlier point.
+Because adding outlier sample causes variance in data to increased, the eiganvalues will change and possibly the vectors. 
+In my result, the direction seemed to be the same but just stretched out which indicated it to be very sensitive to the sample.
+
+PCA2 - It seems that since we exaggerated only one feature, it stretched y-axis only (component 2). 
+Since component 1 capture strongest correlation (petal width and length), the sample didn't affect x-axis. 
+However since I exaggerated sepal width that stretched and captured by component 2 as expected. 
+
+PCA3 - the outlier stretched y-axis for component 2 and the outlier was plotted at the bottom of upside down U curve.
+The outlier barely changes because it normalized each sample's directions (removed magnitude/length) so only matter is ratios between features.
+Even with extreme ratios, the PCA3 still handle much better than PCA1 and PCA2. 
+PCA3 stable because it only care about directions, which means eigenvalues remain almost unchanged, this is similar to cosine similartiy PCA.
+
+I have attached all the graphs I plotted.

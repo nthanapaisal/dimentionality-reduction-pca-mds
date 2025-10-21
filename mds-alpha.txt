@@ -1,0 +1,17 @@
+Experiment Setup MDS and Alphas: 
+
+Multidimensional scaling (MDS) is a method that reduce the dimensions of the features into the lower dimensional space by preserving distance between points as closely as possible.
+As we decrease the value of alpha, we compressed and lower the gaps between distances, 
+while MDS tried its best to approximate the layout of the scaled distances.
+I have decided to try with 4 Alphas: [0.2, 0.5, 0.8, 1.0] and generated the plots using plot.py. 
+
+Since iris2d_mds4_plot.png is Alpha = 1.0, it represents the True Euclidean Distance without compression (propotional to 4D values), 
+the plot shows clusters between species.
+There is no compression so it is a clear separation where versicolor and virginiaca overlaped (consistent to its natural biology) but Setosa is separated on its own. 
+As we decreased Alpha to 0.8 (iris2d_mds3_plot.png), we can see that the plot started to tighten into smaller gaps between distances and the scaled of the axes also decreasesd.
+Further from its true eluclidean distance. Similar to light squeezing a sphere ball in your hand, shrinking. 
+By decreasing alpha to 0.5 and 0.2 (iris2d_mds1_plot.png and iris2d_mds2_plot.png), 
+we shrinked the distances even MORE which can cause it to from a True C-shape in the plots.
+In conclusion, the seperation of species turned into a smooth C shape, displayed the gradual tranformation of the flower shapes and sizes.
+
+
